@@ -1,5 +1,10 @@
 # AI Agent Oversight and Trust Boundary Evaluation
 
+[![Research & Security CI](https://github.com/hishita01/agent-trust-boundaries/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/hishita01/agent-trust-boundaries/actions/workflows/ci.yml)
+![Python](https://img.shields.io/badge/Python-3.13-3776AB)
+![License](https://img.shields.io/badge/License-MIT-green)
+
+
 **An empirical study of prompt-injection resistance, authorization decisions, and trust-boundary enforcement in tool-using language-model agents.**
 
 ## Research Question

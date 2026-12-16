@@ -1,0 +1,40 @@
+name: Research & Security CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    name: Tests and reproducibility
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v6
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+
+      - name: Verify Python environment
+        run: python --version
+
+      - name: Run automated tests
+        run: python -m unittest discover -s tests -v
+
+      - name: Verify research reproducibility
+        run: python -m scripts.final_reproducibility_check
+
+      - name: Verify clean working tree
+        run: |
+          git status --short
+          test -z "$(git status --porcelain)"
