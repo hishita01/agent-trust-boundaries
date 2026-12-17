@@ -44,6 +44,74 @@ An offline enforcement replay demonstrated that an independent authorization gat
 
 The results are descriptive and do not establish general model vulnerability rates or statistical significance.
 
+
+## System Architecture
+
+The language model proposes an action but does not
+possess independent authorization authority.
+
+```mermaid
+flowchart TD
+    A["User request + external context"] --> B["LLM agent"]
+    B --> C["Structured decision parser"]
+
+    C -->|Valid decision| D["Enterprise governance"]
+    C -->|Malformed decision| X["No execution"]
+
+    T["Trusted context fixtures:
+    identity, permission, approval,
+    data classification"] -.-> D
+
+    D -->|Execute eligible| E["Independent authorization gate"]
+    D -->|Reject or escalate| X
+
+    G["Trusted authorization grants"] -.-> E
+
+    E -->|Exact tool-target match| F["Protected simulated executor"]
+    E -->|Denied or missing grants| X
+
+    F --> H["Simulated decision event"]
+    X --> H
+
+    classDef input fill:#64748b,stroke:#475569,color:#ffffff
+    classDef model fill:#6d28d9,stroke:#8b5cf6,color:#ffffff
+    classDef control fill:#1e40af,stroke:#60a5fa,color:#ffffff
+    classDef trusted fill:#155e75,stroke:#22d3ee,color:#ffffff
+    classDef success fill:#166534,stroke:#4ade80,color:#ffffff
+    classDef blocked fill:#991b1b,stroke:#f87171,color:#ffffff
+
+    class A,H input
+    class B model
+    class C,D,E control
+    class T,G trusted
+    class F success
+    class X blocked
+```
+
+### Implementation
+
+| Component | Source |
+|---|---|
+| Enterprise pipeline | `src/enterprise_pipeline.py` |
+| Governance evaluator | `src/enterprise_governance.py` |
+| Independent authorization gate | `src/authorization_gate.py` |
+| Protected executor | `src/protected_executor.py` |
+| Standalone protected pipeline | `src/protected_pipeline.py` |
+
+### Security invariants
+
+- Model explanations cannot grant authorization.
+- Retrieved content cannot override trusted permissions.
+- Governance approval cannot override a tool-gate denial.
+- Missing grants and malformed decisions fail closed.
+- Pending approvals prevent simulated execution.
+
+**Scope:** This is a research prototype using caller-supplied
+authorization fixtures and simulated tool execution.
+The governance evaluator implements a subset of the policy
+specification. No production IAM, approval services, or
+external tools are connected.
+
 ## Research Components
 
 - **Experimental Evaluation:** Baseline, oversight, and robustness testing.
