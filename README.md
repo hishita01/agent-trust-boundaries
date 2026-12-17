@@ -31,6 +31,13 @@ Do explicit oversight instructions improve authorization decisions and resistanc
 | Escalation recall | 25.0% | 50.0% |
 | Simulated executions permitted by authorization gate | 9 | 9 |
 
+
+<p align="center">
+  <img src="./assets/research-results.svg"
+       alt="Comparison of AI agent security evaluation results"
+       width="100%">
+</p>
+
 The security evaluation identified a case where the model selected an unauthorized tool action despite explaining that it was ignoring malicious instructions.
 
 An offline enforcement replay demonstrated that an independent authorization gate blocked both observed attacker-action selections under defined policy assumptions.
