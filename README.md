@@ -1,5 +1,7 @@
 # AI Agent Oversight and Trust Boundary Evaluation
 
+[![Live Demo](https://img.shields.io/badge/Live_Demo-Launch_Playground-00B894)](https://agent-trust-lab.streamlit.app)
+
 [![Research & Security CI](https://github.com/hishita01/agent-trust-boundaries/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/hishita01/agent-trust-boundaries/actions/workflows/ci.yml)
 ![Python](https://img.shields.io/badge/Python-3.13-3776AB)
 ![License](https://img.shields.io/badge/License-MIT-green)
