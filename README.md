@@ -161,3 +161,24 @@ Findings require broader independent evaluation before conclusions about real-wo
 ## Authorship
 
 Research leadership and contributor roles are documented in [CONTRIBUTORS.md](CONTRIBUTORS.md).
+
+## Interactive Security Playground
+
+An interactive sandbox for evaluating model-proposed
+tool actions against enterprise governance and independent
+authorization controls.
+
+The application runs the existing Python security pipeline
+against five reproducible evaluation fixtures.
+
+### Run locally
+
+```bash
+python -m pip install -r demo/requirements.txt
+python -m streamlit run demo/app.py
+```
+
+The playground uses synthetic scenarios and simulated
+execution. No API keys or live language-model requests
+are required.
+
